@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: app-pilot-operator
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - app-pilot-operator-system
+  selector:
+    matchLabels:
+      control-plane: controller-manager
+      app.kubernetes.io/name: app-pilot-operator
+  endpoints:
+    - port: http
+      path: /metrics
+      scheme: http
